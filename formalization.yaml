@@ -1,0 +1,101 @@
+version: "v0.4"
+project:
+  name: "Counterexamples to Slobodin's Conjecture 3.22.1 on nine-row cylinders"
+  description: >-
+    For every integer j at least 2, the Cartesian product of a path on
+    10j + 8 vertices and a cycle of order nine admits a dominating
+    2-limited broadcast of cost 16j + 14. Conjecture 3.22.1 of Slobodin's
+    2021 thesis predicts a minimum of 16j + 15 for these lengths.
+    The Lean proofs give the infinite family, the instance at 28 columns
+    (46 instead of the predicted 47), and the resulting refutation.
+    The statements establish feasibility without claiming optimality of the witnesses.
+  authors: ["Li ChengHang"]
+  responsible_maintainers: ["Li ChengHang"]
+  license: MIT
+sources:
+  - title: "Rigidity and exponential growth of minimum 2-limited broadcasts on nine-row strips"
+    authors: ["Li ChengHang"]
+    id: "https://github.com/haoya-01/nine-row-broadcasts/blob/5a8ad7ecd8d32178518a7a0775a5ffdee758bbc2/paper/main.pdf"
+    type: paper
+    location: "v1, Sections 1.1 and 4, Proposition 1 and Figure 2"
+    relationship: formalizes
+    note: "The construction supplies the counterexamples. The lower bound and counts are outside this submission."
+    author_endorsement: participated
+  - title: "2-Limited Broadcast Domination on Grid Graphs"
+    authors: ["Aaron Slobodin"]
+    id: "https://dspace.library.uvic.ca/server/api/core/bitstreams/30438c0d-3d86-4fd3-9065-a8bc0d841a37/content#page=121"
+    type: other
+    location: "University of Victoria MSc thesis, 2021, Section 3.22, Table 3.22.1 and Conjecture 3.22.1"
+    relationship: background
+    note: "Source of the proposed cost and quantifiers. No endorsement is claimed."
+  - title: "2-limited broadcast domination on grid graphs"
+    authors: ["Aaron Slobodin", "Gary MacGillivray", "Wendy Myrvold"]
+    id: "https://doi.org/10.1016/j.dam.2023.05.031"
+    type: paper
+    relationship: background
+    note: "Published bounds for grid graphs."
+related_formalizations:
+  - id: "https://github.com/haoya-01/nine-row-broadcasts/tree/5a8ad7ecd8d32178518a7a0775a5ffdee758bbc2/lean/NineRows"
+    relationship: adapts
+    note: "Self-contained adaptation of the MIT-licensed Model, Windows, Family and Slobodin sources in the author's v1 repository."
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69"]
+status:
+  scope: "A counterexample family, its length-28 instance, and the negation of the conjecture."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "NineRows.infinite_counterexamples"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: "NineRows.at28"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: "NineRows.refutation"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "AI-assisted work on mathematical constructions, proof strategies, Lean code and computational checks under the author's direction."
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Ported the original proof to Lean modules, prepared comparison targets, documentation and metadata, rebuilt and audited the selected statements."
+  notes: >-
+    Li ChengHang formulated the research questions and directed the work.
+    Codex contributed to the mathematics, formalization, checking and exposition.
+    The original disclosure is on page 25 of the v1 paper.
+fidelity:
+  divergences: >-
+    Only the constructive part is used. The code does not prove the exact minimum,
+    the classification of all exceptions or the enumeration theorems here.
+    The length coordinate is an open path. Strength zero does not transmit.
+review:
+  status: "unchecked"
+  notes: >-
+    Local Lean compilation and axiom reports were checked for the three targets.
+    No independent human review of this standalone adaptation is claimed.
+alignment:
+  namespace: NineRows
+  statements:
+    - source: "Section 4, construction at m = 10j + 8"
+      lean: "NineRows.infinite_counterexamples"
+      module: "Solution"
+      status: proved
+    - source: "Figure 2 and Section 1.1, comparison of costs at m = 28"
+      lean: "NineRows.at28"
+      module: "Solution"
+      status: proved
+    - source: "Section 1.1, failure of Conjecture 3.22.1"
+      lean: "NineRows.refutation"
+      module: "Solution"
+      status: proved
